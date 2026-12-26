@@ -9,6 +9,8 @@
 | **Documentos relacionados** | [PRD](./PRD.md) (problema e escopo) · [RFC](./RFC.md) (proposta e questões em aberto) · [ADRs](./adrs/) (decisões fechadas) |
 
 > **Convenções deste documento.** Itens marcados como _(derivado)_ não têm fala literal na reunião: são consequência técnica de decisões que foram tomadas, e estão sinalizados para que a revisão os valide explicitamente. Tudo o mais é rastreável a um timestamp de `TRANSCRICAO.md` ou a um caminho real do código, mapeado em [`docs/TRACKER.md`](./TRACKER.md).
+>
+> Nos exemplos de payload, ids e timestamps são valores de demonstração; secrets aparecem como texto entre `<>`, nunca como valor concreto — justamente para não serem confundidas com credencial real nem por quem lê, nem por scanner de segredo.
 
 ---
 
@@ -206,7 +208,7 @@ Cria um endpoint de webhook. O `customerId` vem no path `[09:32] Larissa`.
   "url": "https://api.atlascomercial.com.br/webhooks/oms",
   "subscribedStatuses": ["SHIPPED", "DELIVERED"],
   "active": true,
-  "secret": "whsec_7Qv2mK9xRt4LpN8sE1aZ6cY3bW5dF0gH",
+  "secret": "<secret gerada pela plataforma, exibida apenas nesta resposta>",
   "createdAt": "2026-12-26T13:04:22.118Z"
 }
 ```
@@ -280,7 +282,7 @@ Rotaciona a secret com grace period de 24h `[09:21] Sofia`. Sem corpo de request
 ```json
 {
   "id": "8f3c1e20-6b7a-4f2e-9d41-2c5b8a0e7d19",
-  "secret": "whsec_2Hn5pQ8vJd3MxB7kT1yU6rA9wC4eL0sG",
+  "secret": "<nova secret, exibida apenas nesta resposta>",
   "previousSecretExpiresAt": "2026-12-27T14:30:00.000Z"
 }
 ```
